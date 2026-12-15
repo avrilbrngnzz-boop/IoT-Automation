@@ -15,6 +15,12 @@ if not hasattr(time, "sleep_ms"):
 if not hasattr(time, "sleep_us"):
     time.sleep_us = lambda us: time.sleep(us / 1000000)
 
-if not hasattr(os, "uname"):
-    os.uname = lambda: ("esp32",)
+if not hasattr(time, "ticks_ms"):
+    time.ticks_ms = lambda: int(time.monotonic() * 1000)
+
+if not hasattr(time, "ticks_diff"):
+    time.ticks_diff = lambda nouvelle, ancienne: nouvelle - ancienne
+
+# Le code documenté cible un ESP32.
+os.uname = lambda: ("esp32",)
 
